@@ -1,0 +1,19 @@
+Engawa
+Copyright 2026 the Engawa authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software from the Open Agentic Web repository,
+https://github.com/cognizant-ai-labs/agentic-web, licensed under the Apache License,
+Version 2.0:
+
+- the browser runtime of the agentify-website skill, copied unchanged into runtime/ of
+  each built site (itself based on nsdeploy, https://github.com/cognizant-ai-lab/nsdeploy,
+  Apache License 2.0; see runtime/LICENSE.txt and runtime/README.md);
+- the network build and check script of the same skill, which the build runs from that
+  repository and does not copy;
+- the test stand-ins in src/tests/ (scripted_model.mjs, stub_dialog.mjs,
+  stub_document.mjs, stub_element.mjs, stub_option.mjs), from the skill's templates.
+
+The fonts in src/shared/fonts/ are subsets of Archivo and Noto Sans JP, licensed under the
+SIL Open Font License, Version 1.1 (see Archivo-OFL.txt and NotoSansJP-OFL.txt).

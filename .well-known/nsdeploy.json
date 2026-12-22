@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "yukino_akiya_desk",
+      "front_man": "yukino_desk",
+      "aliases": [
+        "yukino_akiya_desk",
+        "yukino_desk"
+      ],
+      "url": "yukino_akiya_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

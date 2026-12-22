@@ -1,0 +1,83 @@
+{
+  "brand": "Yukino Village Desk Assistant",
+  "networks": [
+    {
+      "name": "yukino_akiya_desk",
+      "front_man": "yukino_desk",
+      "hocon": "./yukino_akiya_desk.network.json",
+      "description": "Yukino Village's relocation desk, a fictional demo town: houses for sale, the town's support rules run for your household, and the desk's form.",
+      "tags": [
+        "agentified-website",
+        "akiya",
+        "relocation",
+        "japan",
+        "engawa-town-kit"
+      ],
+      "sample_queries": [
+        "We are 2 adults with children aged 3 and 7, 6 years in Tokyo's 23 wards, taking a local job. Which houses fit a budget of 8 million yen with a school within 2 km?",
+        "What would we pay for YK-06 after support?",
+        "Please fill in the desk form to ask about an online viewing of YK-06.",
+        "Can you reserve YK-06 for us today?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only. Other sites may call this network: its bridge shares the town's public reads with every site and opens the town's own window for a consultation request from Engawa."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "yukino_akiya_desk",
+    "front_man": "yukino_desk",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#3B5B8C"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "yukino_akiya_desk",
+        "front_man": "yukino_desk",
+        "aliases": [
+          "yukino_akiya_desk",
+          "yukino_desk"
+        ],
+        "url": "yukino_akiya_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_town_guide",
+      "find_houses",
+      "estimate_support",
+      "prepare_consultation",
+      "request_consultation"
+    ]
+  }
+}
