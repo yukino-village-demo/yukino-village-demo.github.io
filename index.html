@@ -14,9 +14,8 @@
 <body class="town">
   <a class="skip" href="#houses">Skip to the houses</a>
   <header class="topbar">
-    <div class="wrap topbar-row">
+    <div class="topbar-row">
       <a class="brand" href="#top" aria-label="Yukino Village, top of the page">
-        <img src="favicon.svg" alt="" width="34" height="34">
         <span class="brand-name">Yukino Village</span>
         <span class="brand-ja" lang="ja">雪野村</span>
       </a>
@@ -27,55 +26,36 @@
         <a href="#estimate">Estimate</a>
         <a href="#life">Life</a>
         <a href="#desk">Desk</a>
-        <a href="#assistant" class="topnav-ask">Ask</a>
+        <a href="#assistant" class="topnav-ask">Ask the town</a>
       </nav>
     </div>
   </header>
 
   <section class="hero" id="top" aria-labelledby="town-title">
-    <div class="hero-sky">
-      <div class="wrap hero-row">
-      <div class="hero-copy">
-        <p class="eyebrow">Snow-country village · 1,200 people · 3 h 30 min from Tokyo</p>
-        <h1 id="town-title">Yukino Village <span lang="ja">雪野村</span></h1>
-        <p class="tagline">Two metres of snow, hot springs, and a school of 34 pupils.</p>
-        <div class="hero-actions">
-          <a class="button" href="#houses">See the houses</a>
-          <a class="button ghost" href="#estimate">Work out my support</a>
-        </div>
-      </div>
-      <aside class="glance" aria-label="At a glance">
-        <p class="eyebrow">At a glance</p>
-        <dl>
-          <div><dt>5 houses for sale</dt><dd class="num">one is free</dd></div>
-          <div><dt>Relocation grant</dt><dd class="num">¥1M + ¥500k a child</dd></div>
-          <div><dt>Children&#39;s welcome gift</dt><dd class="num">¥200k a child</dd></div>
-          <div><dt>Snow-country repair aid</dt><dd class="num">half, up to ¥1.5M</dd></div>
-          <div><dt>The desk replies in</dt><dd class="num">5 working days</dd></div>
-        </dl>
-      </aside>
+    <img class="hero-scene" src="img/hero.svg" alt="Snowy mountains, pine woods and steep-roofed houses with a steaming hot spring" width="2400" height="1200">
+    <p class="hero-band" lang="ja" aria-hidden="true">雪野村</p>
+    <h1 id="town-title">Yukino Village</h1>
+    <div class="hero-note">
+      <p class="tagline">Two metres of snow, hot springs, and a school of 34 pupils.</p>
+      <p class="hero-facts">Snow-country village · 1,200 people · 3 h 30 min from Tokyo</p>
+      <div class="hero-actions">
+        <a class="button" href="#houses">See the houses</a>
+        <a class="button ghost" href="#estimate">Work out my support</a>
       </div>
     </div>
-    <div class="hero-land">
-      <img src="img/hero.svg" alt="Snowy mountains, pine woods and steep-roofed houses with a steaming hot spring" width="1600" height="360">
-    </div>
-    <div class="deck" aria-hidden="true"></div>
   </section>
-
-  <nav class="wrap steps" aria-label="How moving here works">
-    <ol>
-      <li><a href="#houses"><span class="step-num">1</span><span><strong>Look at houses</strong><small>5 for sale now</small></span></a></li>
-      <li><a href="#estimate"><span class="step-num">2</span><span><strong>Check your support</strong><small>Our rules, run in your browser</small></span></a></li>
-      <li><a href="#desk"><span class="step-num">3</span><span><strong>Talk to the desk</strong><small>Reply within 5 working days</small></span></a></li>
-      <li><a href="#life"><span class="step-num">4</span><span><strong>Come and stay</strong><small>Try a week before you decide</small></span></a></li>
-    </ol>
-  </nav>
+  <dl class="glance" aria-label="At a glance">
+    <div><dt><b>Akiya bank</b> for sale, and one is free</dt><dd class="num">5 houses</dd></div>
+    <div><dt><b>Relocation grant</b> plus ¥500K a child</dt><dd class="num">¥1M</dd></div>
+    <div><dt><b>Children&#39;s welcome gift</b> a child</dt><dd class="num">¥200K</dd></div>
+    <div><dt><b>Snow-country repair aid</b> of the repairs, up to ¥1.5M</dt><dd class="num">Half</dd></div>
+  </dl>
 
   <main>
-    <section class="section wrap" id="houses" aria-labelledby="houses-title">
+    <section class="houses" id="houses" aria-labelledby="houses-title">
       <div class="section-head">
-        <p class="eyebrow">Akiya bank <span lang="ja">空き家バンク</span></p>
-        <h2 id="houses-title">Empty houses for sale</h2>
+        <h2 id="houses-title">Empty houses for&nbsp;sale</h2>
+        <p class="section-ja" lang="ja">空き家バンク</p>
         <p class="lead">Asking prices from the owners. Repair costs are the town's estimate after an inspection. You can ask about any house without registering.</p>
       </div>
       <div class="house-grid">
@@ -87,11 +67,11 @@
           </div>
           <div class="house-body">
             <h3>Snow-country house near the school</h3>
+            <p class="house-total"><strong class="num">¥5.4M</strong> to buy and repair</p>
             <p class="house-meta">Built 1995 · 4LDK · 118 m² house · 600 m² land</p>
             <dl class="house-money">
               <div><dt>Price</dt><dd class="num">¥1,800,000</dd></div>
               <div><dt>Repairs</dt><dd class="num">¥3,600,000</dd></div>
-              <div class="total"><dt>Total</dt><dd class="num">¥5,400,000</dd></div>
             </dl>
             <p class="house-repairs">Stronger roof for the snow load, insulation, new heating.</p>
             <dl class="house-distances">
@@ -114,11 +94,11 @@
           </div>
           <div class="house-body">
             <h3>Great farmhouse with a steep thatch-style roof</h3>
+            <p class="house-total"><strong class="num">¥8.1M</strong> to buy and repair</p>
             <p class="house-meta">Built 1958 · 8DK · 210 m² house · 1800 m² land</p>
             <dl class="house-money">
               <div><dt>Price</dt><dd class="num">¥300,000</dd></div>
               <div><dt>Repairs</dt><dd class="num">¥7,800,000</dd></div>
-              <div class="total"><dt>Total</dt><dd class="num">¥8,100,000</dd></div>
             </dl>
             <p class="house-repairs">Whole roof, foundations, water and heating.</p>
             <dl class="house-distances">
@@ -141,11 +121,11 @@
           </div>
           <div class="house-body">
             <h3>Raised house with a garage underneath</h3>
+            <p class="house-total"><strong class="num">¥5.4M</strong> to buy and repair</p>
             <p class="house-meta">Built 1981 · 5DK · 140 m² house · 520 m² land</p>
             <dl class="house-money">
               <div><dt>Price</dt><dd class="num">¥800,000</dd></div>
               <div><dt>Repairs</dt><dd class="num">¥4,600,000</dd></div>
-              <div class="total"><dt>Total</dt><dd class="num">¥5,400,000</dd></div>
             </dl>
             <p class="house-repairs">Roof, windows, kitchen.</p>
             <dl class="house-distances">
@@ -168,11 +148,11 @@
           </div>
           <div class="house-body">
             <h3>Free house with a big vegetable field</h3>
+            <p class="house-total"><strong class="num">¥5.5M</strong> to buy and repair</p>
             <p class="house-meta">Built 1974 · 5K · 130 m² house · 980 m² land</p>
             <dl class="house-money">
               <div><dt>Price</dt><dd class="num">¥0</dd></div>
               <div><dt>Repairs</dt><dd class="num">¥5,500,000</dd></div>
-              <div class="total"><dt>Total</dt><dd class="num">¥5,500,000</dd></div>
             </dl>
             <p class="house-repairs">Roof, insulation, bath, toilet.</p>
             <dl class="house-distances">
@@ -195,11 +175,11 @@
           </div>
           <div class="house-body">
             <h3>Village-centre house by the clinic</h3>
+            <p class="house-total"><strong class="num">¥6.3M</strong> to buy and repair</p>
             <p class="house-meta">Built 1988 · 4DK · 102 m² house · 310 m² land</p>
             <dl class="house-money">
               <div><dt>Price</dt><dd class="num">¥500,000</dd></div>
               <div><dt>Repairs</dt><dd class="num">¥5,800,000</dd></div>
-              <div class="total"><dt>Total</dt><dd class="num">¥6,300,000</dd></div>
             </dl>
             <p class="house-repairs">Roof, insulation, plumbing, kitchen.</p>
             <dl class="house-distances">
@@ -222,11 +202,11 @@
           </div>
           <div class="house-body">
             <h3>Newer house with a snow-melting roof</h3>
+            <p class="house-total"><strong class="num">¥4.5M</strong> to buy and repair</p>
             <p class="house-meta">Built 2001 · 4LDK · 110 m² house · 420 m² land</p>
             <dl class="house-money">
               <div><dt>Price</dt><dd class="num">¥3,900,000</dd></div>
               <div><dt>Repairs</dt><dd class="num">¥600,000</dd></div>
-              <div class="total"><dt>Total</dt><dd class="num">¥4,500,000</dd></div>
             </dl>
             <p class="house-repairs">Boiler service and small fixes.</p>
             <dl class="house-distances">
@@ -244,13 +224,13 @@
       </div>
     </section>
 
-    <section class="section wrap" id="support" aria-labelledby="support-title">
+    <section class="support" id="support" aria-labelledby="support-title">
       <div class="section-head">
-        <p class="eyebrow">Relocation support <span lang="ja">移住支援</span></p>
-        <h2 id="support-title">What the town gives people who move here</h2>
+        <h2 id="support-title">We pay you to&nbsp;move&nbsp;in.</h2>
+        <p class="section-ja" lang="ja">移住支援</p>
         <p class="lead">These are the town's rules as published. The same rules are in <a href="js/town-data.js">js/town-data.js</a>, so this page, our assistant and any site you trust can run them for you.</p>
       </div>
-      <div class="card table-wrap rules-card">
+      <div class="table-wrap rules-card">
         <table class="rules">
           <thead>
             <tr><th scope="col">Programme</th><th scope="col">How much</th><th scope="col">Who can get it</th><th scope="col">What you agree to</th></tr>
@@ -299,10 +279,9 @@
       </div>
     </section>
 
-    <section class="section wrap" id="estimate" aria-labelledby="estimate-title">
+    <section class="estimate" id="estimate" aria-labelledby="estimate-title">
       <div class="section-head">
-        <p class="eyebrow">Your estimate</p>
-        <h2 id="estimate-title">Work out your support</h2>
+        <h2 id="estimate-title">What would you&nbsp;get?</h2>
         <p class="lead">Answer five questions. The town's rules run here, in your browser. Nothing you type leaves this page.</p>
       </div>
       <div class="estimate-layout">
@@ -356,10 +335,10 @@
       </div>
     </section>
 
-    <section class="section wrap" id="life" aria-labelledby="life-title">
+    <section class="life" id="life" aria-labelledby="life-title">
       <div class="section-head">
-        <p class="eyebrow">Life here <span lang="ja">雪の村のくらし</span></p>
-        <h2 id="life-title">What daily life is like</h2>
+        <h2 id="life-title">A normal week here</h2>
+        <p class="section-ja" lang="ja">雪の村のくらし</p>
       </div>
       <div class="life-grid">
         <article class="life-card"><h3>Schools</h3><p>Yukino School teaches elementary and junior high pupils in one building, 34 pupils in all. The school bus is free, and the high school is 40 minutes away by bus.</p></article>
@@ -371,11 +350,11 @@
       </div>
     </section>
 
-    <section class="section wrap" id="desk" aria-labelledby="desk-title">
+    <section class="desk" id="desk" aria-labelledby="desk-title">
       <div class="section-head">
-        <p class="eyebrow">Yukino Village Living Desk <span lang="ja">雪野村 くらし相談窓口</span></p>
-        <h2 id="desk-title">Talk to the desk</h2>
-        <p class="lead">Village Office, 1st floor. Weekdays 8:30-17:00 (Japan time). Japanese. English by email. We reply within 5 working days.</p>
+        <h2 id="desk-title">Talk to the&nbsp;desk</h2>
+        <p class="section-ja" lang="ja">雪野村 くらし相談窓口</p>
+        <p class="lead">Yukino Village Living Desk, Village Office, 1st floor. Weekdays 8:30-17:00 (Japan time). Japanese. English by email. We reply within 5 working days.</p>
       </div>
       <div class="desk-layout">
         <form id="desk-form" class="card desk-form" novalidate>
@@ -452,12 +431,13 @@
       </div>
     </section>
 
-    <section class="section wrap" aria-labelledby="assistant-heading">
-      <div id="assistant" class="assistant card assistant-card">
-        <p class="eyebrow">Assistant</p>
+    <section class="talk" id="assistant" aria-labelledby="assistant-heading">
+      <div class="talk-intro">
         <h2 id="assistant-heading">Ask Yukino Village</h2>
-        <p>Tell it about your household. It finds houses that fit, works out your support with the town's rules, and fills in the desk form for you. It never asks for your name.</p>
-        <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p class="talk-lead">Tell it about your household. It finds houses that fit, works out your support with the town's rules, and fills in the desk form for you. It never asks for your name.</p>
+        <p class="assistant-note">Your messages and this page's data go to the AI provider you choose in the settings. You confirm anything that cannot be undone before it happens.</p>
+      </div>
+      <div class="assistant assistant-card">
         <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
         <div id="agent-app">
           <div data-ns-slot="header"></div>
@@ -472,7 +452,7 @@
   </main>
 
   <footer class="footer">
-    <div class="wrap footer-row">
+    <div class="footer-row">
       <div>
         <p class="footer-name">Yukino Village <span lang="ja">雪野村</span></p>
         <p class="fineprint">A fictional town, made to show how a real one could publish its akiya bank and its support rules as an agentic site. Its people, houses and prices are invented. Its rules are modelled on Japan's relocation support for 2026, which differs from town to town.</p>

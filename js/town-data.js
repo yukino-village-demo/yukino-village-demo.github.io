@@ -19,10 +19,12 @@ export const TOWN = {
   population: 1200,
   fromTokyo: "3 h 30 min from Tokyo by Shinkansen and village bus",
   theme: {
-    accent: "#3B5B8C",
-    accentDark: "#2C466D",
-    tint: "#EBF0F8",
-    sky: "#E3EAF4",
+    accent: "#4149CC",
+    accentDark: "#2A2F9A",
+    tint: "#E9ECFF",
+    sky: "#97A4F6",
+    // Where the picture is cut on a phone, so the sun stays in view.
+    heroFocus: "49%",
   },
   desk: {
     name: "Yukino Village Living Desk",
@@ -195,7 +197,7 @@ export const TOWN = {
       features: ["garage", "garden", "parking"],
       hazards: [],
       status: "available",
-      look: { style: "snow", roof: "#5C6E85", wall: "#EFE7DA", trim: "#6E5442", extras: ["garage"] },
+      look: { style: "snow", roof: "#3040A8", wall: "#FFF1D6", trim: "#3A211A", extras: ["garage"] },
     },
     {
       id: "YK-01",
@@ -216,7 +218,7 @@ export const TOWN = {
       features: ["field", "storehouse", "engawa", "parking"],
       hazards: [],
       status: "available",
-      look: { style: "farmhouse", roof: "#7B6F60", wall: "#E7DCC7", trim: "#5E4331", extras: ["storehouse", "field"] },
+      look: { style: "farmhouse", roof: "#6B3F24", wall: "#FFFFFF", trim: "#3A211A", extras: ["storehouse", "field"] },
     },
     {
       id: "YK-04",
@@ -237,7 +239,7 @@ export const TOWN = {
       features: ["garage", "garden", "field", "parking"],
       hazards: [],
       status: "available",
-      look: { style: "snow", roof: "#4F6A7F", wall: "#EDE5D8", trim: "#5D5D5D", extras: ["garage", "field"] },
+      look: { style: "snow", roof: "#1F5F7A", wall: "#FFDDB0", trim: "#3A211A", extras: ["garage", "field"] },
     },
     {
       id: "YK-09",
@@ -258,7 +260,7 @@ export const TOWN = {
       features: ["field", "garden", "parking"],
       hazards: [],
       status: "available",
-      look: { style: "one-storey", roof: "#6D7A86", wall: "#EADFCB", trim: "#6E5240", extras: ["field"] },
+      look: { style: "one-storey", roof: "#3040A8", wall: "#FFF1D6", trim: "#3A211A", extras: ["field"] },
     },
     {
       id: "YK-12",
@@ -278,7 +280,7 @@ export const TOWN = {
       features: ["garage", "parking"],
       hazards: [],
       status: "available",
-      look: { style: "snow", roof: "#56677A", wall: "#F0E9DD", trim: "#705847", extras: ["garage"] },
+      look: { style: "snow", roof: "#B5331A", wall: "#FFFFFF", trim: "#3A211A", extras: ["garage"] },
     },
     {
       id: "YK-15",
@@ -298,7 +300,7 @@ export const TOWN = {
       features: ["garage", "snow_melting_roof", "parking"],
       hazards: [],
       status: "under_negotiation",
-      look: { style: "modern", roof: "#4A5D72", wall: "#F4EFE6", trim: "#6A6A6A", extras: ["garage"] },
+      look: { style: "modern", roof: "#1F5F7A", wall: "#FFDDB0", trim: "#3A211A", extras: ["garage"] },
     },
   ],
 };

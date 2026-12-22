@@ -94,6 +94,7 @@ export class ConsultWindow {
     document.body.style.setProperty("--accent", TOWN.theme.accent);
     document.body.style.setProperty("--accent-dark", TOWN.theme.accentDark);
     document.body.style.setProperty("--tint", TOWN.theme.tint);
+    document.body.style.setProperty("--scene", `url("${new URL("../img/hero.svg", import.meta.url).href}")`);
     const box = ConsultWindow.element("main", "");
     box.append(ConsultWindow.intro(state), ConsultWindow.summaryCard(state), ConsultWindow.form(state, box));
     document.body.append(ConsultWindow.header(), box);
@@ -140,7 +141,7 @@ export class ConsultWindow {
   static intro(state) {
     const intro = ConsultWindow.element("section", "", "intro");
     intro.append(
-      ConsultWindow.element("p", "You are on the town's own site", "eyebrow"),
+      ConsultWindow.element("p", "You are on the town's own site", "place"),
       ConsultWindow.element("h1", `Talk to ${TOWN.desk.name}`),
       ConsultWindow.element("p", `The assistant on ${state.caller} asked us to open this for you. Type your details here, not in the chat. When you send, its chat gets the topic and the reply time, never your details.`),
     );
@@ -292,7 +293,7 @@ export class ConsultWindow {
     const box = ConsultWindow.element("section", "", "panel confirmation");
     box.append(
       ConsultWindow.element("h2", "Sent to the desk"),
-      ConsultWindow.element("p", "Your reference", "eyebrow"),
+      ConsultWindow.element("p", "Your reference", "place"),
       ConsultWindow.element("p", done.reference, "reference"),
       ConsultWindow.element("p", done.summary),
       ConsultWindow.element("p", `This window closes now. The chat on ${state.caller} shows the reference to you too.`),

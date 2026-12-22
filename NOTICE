@@ -15,5 +15,6 @@ Version 2.0:
 - the test stand-ins in src/tests/ (scripted_model.mjs, stub_dialog.mjs,
   stub_document.mjs, stub_element.mjs, stub_option.mjs), from the skill's templates.
 
-The fonts in src/shared/fonts/ are subsets of Archivo and Noto Sans JP, licensed under the
-SIL Open Font License, Version 1.1 (see Archivo-OFL.txt and NotoSansJP-OFL.txt).
+The fonts in src/shared/fonts/ are subsets of Archivo, Noto Sans JP and Dela Gothic One,
+licensed under the SIL Open Font License, Version 1.1 (see Archivo-OFL.txt,
+NotoSansJP-OFL.txt and DelaGothicOne-OFL.txt).
