@@ -260,6 +260,51 @@ export class SupportRules {
   }
 
   /**
+   * Write a full amount, such as "¥2,400,000".
+   *
+   * :param amount: The amount in yen.
+   * :return: The text.
+   */
+  static yen(amount) {
+    return `¥${Math.round(amount).toLocaleString("en-US")}`;
+  }
+
+  /**
+   * Say in one line what a household would pay for a house, so an agent can quote it.
+   *
+   * :param house: The house from the town's data.
+   * :param cost: The house's cost from costFor.
+   * :return: Such as "KR-18: you would pay ¥2,000,000 (price and repairs ¥5,600,000,
+   *   less ¥3,000,000 household support and ¥600,000 house support)".
+   */
+  static costLine(house, cost) {
+    const less = [
+      cost.householdSupportYen ? `${SupportRules.yen(cost.householdSupportYen)} household support` : "",
+      cost.houseSupportYen ? `${SupportRules.yen(cost.houseSupportYen)} house support` : "",
+    ].filter(Boolean);
+    const support = less.length ? `, less ${less.join(" and ")}` : ", no support";
+    return `${house.id}: you would pay ${SupportRules.yen(cost.youWouldPayYen)} (price and repairs ${SupportRules.yen(cost.totalYen)}${support})`;
+  }
+
+  /**
+   * Say in one line which household support is likely, how much and on what terms.
+   *
+   * :param household: The evaluated programs and totals from householdSupport.
+   * :return: The amounts with their names, then the terms of each that has some.
+   */
+  static supportLine(household) {
+    const likely = household.programs.filter((program) => program.status === "qualifies" && program.amountYen > 0);
+    if (!likely.length) {
+      return "Household support ¥0 with these facts.";
+    }
+    const parts = likely.map((program) => `${program.name} ${SupportRules.yen(program.amountYen)}`);
+    const terms = likely
+      .filter((program) => program.obligations && program.obligations !== "None.")
+      .map((program) => `${program.name}: ${program.obligations}`);
+    return [`Household support ${SupportRules.yen(household.likelyYen)}: ${parts.join(", ")}.`, ...terms].join(" ");
+  }
+
+  /**
    * Estimate the support for a household, and for one house if it names one.
    *
    * :param facts: The household's facts, each optional.
@@ -273,6 +318,7 @@ export class SupportRules {
     const result = {
       ok: true,
       town: this.town.name,
+      supportLine: SupportRules.supportLine(household),
       factsUsed: SupportRules.describeFacts(derived),
       householdPrograms: household.programs,
       likelyTotalYen: household.likelyYen,
@@ -293,6 +339,7 @@ export class SupportRules {
       result.house = {
         id: house.id,
         title: house.title,
+        costLine: SupportRules.costLine(house, cost),
         totalYen: cost.totalYen,
         houseSupport: cost.houseSupport,
         supportYen: cost.supportYen,

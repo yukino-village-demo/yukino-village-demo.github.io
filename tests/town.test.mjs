@@ -337,6 +337,8 @@ class TownSiteTest {
     for (const house of receipt.result.matches) {
       assert.equal(house.householdSupportYen, expected.householdYen);
       assert.equal(house.totalYen - house.houseSupportYen - house.householdSupportYen, house.youWouldPayYen);
+      const yen = (amount) => `¥${amount.toLocaleString("en-US")}`;
+      assert.equal(house.costLine, `${house.id}: you would pay ${yen(house.youWouldPayYen)} (price and repairs ${yen(house.totalYen)}, less ${yen(house.householdSupportYen)} household support and ${yen(house.houseSupportYen)} house support)`);
       assert.ok(house.link.startsWith(`${SITE.page}#house-`));
       assert.ok(house.status !== "under_negotiation");
     }
@@ -374,6 +376,14 @@ class TownSiteTest {
     assert.equal(receipt.status, "succeeded");
     assert.equal(receipt.result.likelyTotalYen, EXPECTED[SITE.id].householdYen);
     assert.equal(receipt.result.house.youWouldPayYen, bestPay);
+    // The line an agent quotes: the total, each program's amount by name, and the terms.
+    const line = receipt.result.supportLine;
+    const programs = receipt.result.householdPrograms.filter((program) => program.status === "qualifies");
+    assert.ok(line.startsWith(`Household support ¥${EXPECTED[SITE.id].householdYen.toLocaleString("en-US")}: `), line);
+    assert.ok(programs.length && programs.every((program) => line.includes(`${program.name} ¥${program.amountYen.toLocaleString("en-US")}`)), line);
+    assert.ok(line.includes("Relocation grant: Live here for 5 years."), line);
+    const none = await dispatchToolCall(ctx, entry, { adults: 2, childrenAges: [], yearsIn23Wards: 0, livedThereLastYear: false, work: "remote_only" }, null, []);
+    assert.ok(none.result.likelyTotalYen > 0 || none.result.supportLine === "Household support ¥0 with these facts.");
     const before = document.snapshot();
     await assert.rejects(dispatchToolCall(ctx, entry, { ...FAMILY, houseId: "XX-99" }, null, []), REFUSED);
     await assert.rejects(dispatchToolCall(ctx, entry, { ...FAMILY, name: "A visitor" }, null, []), REFUSED);

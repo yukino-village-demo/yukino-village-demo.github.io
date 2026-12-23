@@ -112,6 +112,7 @@ export class HouseSearch {
     const cost = this.rules.costFor(facts, house);
     return {
       id: house.id,
+      costLine: SupportRules.costLine(house, cost),
       title: house.title,
       titleJa: house.titleJa,
       built: house.built,
